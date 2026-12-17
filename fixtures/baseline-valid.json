@@ -1,0 +1,47 @@
+{
+  "fixtureId": "F1-baseline-valid",
+  "description": "正常基线：无副作用 echo 工具接收完整必填字符串参数 value",
+  "repo": "earendil-works/pi",
+  "version": "v1.6.0",
+  "commit": "faac585884ae2c013a6b1400f3e9e77f10b34bac",
+  "mockModel": {
+    "provider": "openai",
+    "api": "openai-responses",
+    "model": "mock",
+    "externalApiTokens": 0
+  },
+  "toolSchema": {
+    "name": "echo",
+    "required": ["value"],
+    "properties": {
+      "value": { "type": "string" }
+    }
+  },
+  "input": {
+    "userPrompt": "run echo fixture",
+    "assistantToolCall": {
+      "type": "toolCall",
+      "id": "tool-1",
+      "name": "echo",
+      "arguments": { "value": "hello" }
+    }
+  },
+  "expected": {
+    "executeCount": 1,
+    "beforeHookCount": 1,
+    "afterHookCount": 1,
+    "toolExecutionEnd": {
+      "toolCallId": "tool-1",
+      "isError": false,
+      "hasDurationMs": true
+    },
+    "toolResultMessage": {
+      "role": "toolResult",
+      "toolCallId": "tool-1",
+      "isError": false,
+      "text": "echoed: hello"
+    },
+    "observerBeforePatch": { "recorded": true, "isError": false },
+    "observerAfterPatch": { "recorded": true, "isError": false }
+  }
+}

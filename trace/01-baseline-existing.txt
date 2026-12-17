@@ -1,0 +1,22 @@
+﻿# Command: npm test --workspace "@earendil-works/pi-agent-core" -- test/agent-loop.test.ts -t "should prepare tool arguments for validation"
+# Repo Commit: faac585884ae2c013a6b1400f3e9e77f10b34bac
+# Git Status: 
+# Node: v22.24.0 | npm: 10.9.9
+# Timestamp: 2026-12-17T19:39:53.6852134+08:00
+--- OUTPUT ---
+
+> @earendil-works/pi-agent-core@1.6.0 test
+> vitest --run test/agent-loop.test.ts -t should prepare tool arguments for validation
+
+
+ RUN  v4.1.12 C:/Users/15987/.local/work/pi/packages/agent
+
+---------·------------------------------
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 39 skipped (40)
+   Start at  19:39:54
+   Duration  1.44s (transform 580ms, setup 0ms, import 1.23s, tests 6ms, environment 0ms)
+
+
+# ExitCode: 0

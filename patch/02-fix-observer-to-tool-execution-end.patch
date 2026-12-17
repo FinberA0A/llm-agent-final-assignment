@@ -1,0 +1,56 @@
+diff --git a/packages/agent/src/tool-outcome-observer.ts b/packages/agent/src/tool-outcome-observer.ts
+index aa723e5..f452a0e 100644
+--- a/packages/agent/src/tool-outcome-observer.ts
++++ b/packages/agent/src/tool-outcome-observer.ts
+@@ -18,32 +18,32 @@ function extractText(result: AgentToolResult<any>): string {
+ /**
+  * Observes finalized tool-call outcomes for an agent loop run.
+  *
+- * Baseline (pre-patch) implementation: records outcomes only from the
+- * post-execution `afterToolCall` hook (bridged to extension `tool_result` in
+- * `AgentSession`). Pre-execution rejections such as schema validation failures,
+- * unknown tools, and `beforeToolCall` blocks never reach `afterToolCall` and
+- * are therefore silently missed.
++ * Patched implementation: subscribes to the terminal `tool_execution_end` event
++ * emitted by `emitToolExecutionEnd()` in `agent-loop.ts`, which covers every
++ * finalized tool call (normal execution, runtime errors, schema validation
++ * failures, unknown tools, aborts, and `beforeToolCall` policy blocks) keyed by
++ * `toolCallId`, without altering `agent-loop.ts` contracts.
+  */
+ export class ToolOutcomeObserver {
+ 	private readonly records = new Map<string, ToolOutcomeRecord>();
+ 
+ 	attachHooks(): Pick<AgentLoopConfig, "afterToolCall"> {
+-		return {
+-			afterToolCall: async ({ toolCall, result, isError }) => {
+-				this.records.set(toolCall.id, {
+-					toolCallId: toolCall.id,
+-					toolName: toolCall.name,
+-					isError,
+-					...(isError ? { errorMessage: extractText(result) } : {}),
+-				});
+-				return undefined;
+-			},
+-		};
++		// Do not record outcomes in `afterToolCall` (`tool_result`), because calls
++		// rejected during `prepareToolCall()` never execute or fire `afterToolCall`.
++		return {};
+ 	}
+ 
+-	onEvent(_event: AgentEvent): void {
+-		// Intentionally unused in the pre-patch baseline: outcomes are only
+-		// collected from the post-execution `afterToolCall` hook.
++	onEvent(event: AgentEvent): void {
++		if (event.type !== "tool_execution_end") {
++			return;
++		}
++		this.records.set(event.toolCallId, {
++			toolCallId: event.toolCallId,
++			toolName: event.toolName,
++			isError: event.isError,
++			...(event.isError ? { errorMessage: extractText(event.result) } : {}),
++			...(event.durationMs === undefined ? {} : { durationMs: event.durationMs }),
++		});
+ 	}
+ 
+ 	getRecords(): ToolOutcomeRecord[] {

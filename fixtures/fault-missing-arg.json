@@ -1,0 +1,42 @@
+{
+  "fixtureId": "F2-fault-missing-arg",
+  "description": "单变量故障：与 F1 相比仅移除必填参数 value（arguments 改为 {}），其余调用标识、工具名与环境完全相同",
+  "singleVariableDiff": "assistantToolCall.arguments: { \"value\": \"hello\" } -> {}",
+  "input": {
+    "userPrompt": "run echo fixture",
+    "assistantToolCall": {
+      "type": "toolCall",
+      "id": "tool-1",
+      "name": "echo",
+      "arguments": {}
+    }
+  },
+  "expected": {
+    "rejectedAt": "packages/agent/src/agent-loop.ts#prepareToolCall -> packages/ai/src/utils/validation.ts#validateToolArguments",
+    "executeCount": 0,
+    "beforeHookCount": 0,
+    "afterHookCount": 0,
+    "toolExecutionEnd": {
+      "toolCallId": "tool-1",
+      "isError": true,
+      "hasDurationMs": false,
+      "errorContains": "Validation failed for tool \"echo\""
+    },
+    "toolResultMessage": {
+      "role": "toolResult",
+      "toolCallId": "tool-1",
+      "isError": true
+    },
+    "observerBeforePatch": {
+      "recorded": false,
+      "failureCount": 0,
+      "reason": "afterToolCall / extension tool_result is skipped when prepareToolCall returns kind='immediate'"
+    },
+    "observerAfterPatch": {
+      "recorded": true,
+      "isError": true,
+      "failureCount": 1,
+      "reason": "tool_execution_end is emitted for every finalized call including pre-execution rejections"
+    }
+  }
+}

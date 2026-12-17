@@ -1,0 +1,50 @@
+{
+  "fixtureId": "F3-boundary-cases",
+  "description": "邻近边界反例，验证最小补丁对所有工具终态路径的覆盖且无重复计数",
+  "cases": [
+    {
+      "id": "B1-unknown-tool",
+      "toolCallId": "tool-unknown",
+      "toolName": "nonexistent",
+      "arguments": { "value": "hello" },
+      "expected": {
+        "executeCount": 0,
+        "beforeHookCount": 0,
+        "afterHookCount": 0,
+        "errorContains": "Tool nonexistent not found",
+        "observerBeforePatch": { "recorded": false },
+        "observerAfterPatch": { "recorded": true, "isError": true }
+      }
+    },
+    {
+      "id": "B2-before-tool-call-blocked",
+      "toolCallId": "tool-blocked",
+      "toolName": "echo",
+      "arguments": { "value": "hello" },
+      "beforeToolCall": { "block": true, "reason": "Blocked by test policy" },
+      "expected": {
+        "executeCount": 0,
+        "beforeHookCount": 1,
+        "afterHookCount": 0,
+        "errorContains": "Blocked by test policy",
+        "observerBeforePatch": { "recorded": false },
+        "observerAfterPatch": { "recorded": true, "isError": true }
+      }
+    },
+    {
+      "id": "B3-execute-runtime-error",
+      "toolCallId": "tool-runtime-err",
+      "toolName": "echo",
+      "arguments": { "value": "boom" },
+      "throwInExecute": "Simulated disk failure",
+      "expected": {
+        "executeCount": 1,
+        "beforeHookCount": 1,
+        "afterHookCount": 1,
+        "errorContains": "Simulated disk failure",
+        "observerBeforePatch": { "recorded": true, "isError": true },
+        "observerAfterPatch": { "recorded": true, "isError": true, "recordCount": 1 }
+      }
+    }
+  ]
+}

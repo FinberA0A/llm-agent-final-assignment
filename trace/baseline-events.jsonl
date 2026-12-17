@@ -1,0 +1,18 @@
+{"seq":0,"type":"agent_start"}
+{"seq":1,"type":"turn_start"}
+{"seq":2,"type":"message_start","role":"system"}
+{"seq":3,"type":"message_end","role":"system"}
+{"seq":4,"type":"message_start","role":"user"}
+{"seq":5,"type":"message_end","role":"user"}
+{"seq":6,"type":"message_start","role":"assistant","stopReason":"toolUse"}
+{"seq":7,"type":"message_end","role":"assistant","stopReason":"toolUse"}
+{"seq":8,"type":"tool_execution_start","toolCallId":"tool-1","toolName":"echo","args":{"value":"hello"}}
+{"seq":9,"type":"tool_execution_end","toolCallId":"tool-1","toolName":"echo","isError":false,"hasDurationMs":true,"resultText":"echoed: hello"}
+{"seq":10,"type":"message_start","role":"toolResult","toolCallId":"tool-1","isError":false}
+{"seq":11,"type":"message_end","role":"toolResult","toolCallId":"tool-1","isError":false}
+{"seq":12,"type":"turn_end","toolResultCount":1,"toolResultErrors":[{"toolCallId":"tool-1","isError":false}]}
+{"seq":13,"type":"turn_start"}
+{"seq":14,"type":"message_start","role":"assistant","stopReason":"stop"}
+{"seq":15,"type":"message_end","role":"assistant","stopReason":"stop"}
+{"seq":16,"type":"turn_end","toolResultCount":0,"toolResultErrors":[]}
+{"seq":17,"type":"agent_end","totalNewMessages":5}

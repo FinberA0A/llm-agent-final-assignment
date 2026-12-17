@@ -1,0 +1,65 @@
+{
+  "singleVariableChange": {
+    "baselineArgs": {
+      "value": "hello"
+    },
+    "faultArgs": {}
+  },
+  "lastCommonStructuralEvent": {
+    "seq": 8,
+    "baseline": {
+      "seq": 8,
+      "type": "tool_execution_start",
+      "toolCallId": "tool-1",
+      "toolName": "echo",
+      "args": {
+        "value": "hello"
+      }
+    },
+    "fault": {
+      "seq": 8,
+      "type": "tool_execution_start",
+      "toolCallId": "tool-1",
+      "toolName": "echo",
+      "args": {}
+    },
+    "note": "tool_execution_start is emitted BEFORE prepareToolCall() validates arguments; only the input args field differs by experimental design."
+  },
+  "firstOutcomeDivergenceEvent": {
+    "seq": 9,
+    "baseline": {
+      "seq": 9,
+      "type": "tool_execution_end",
+      "toolCallId": "tool-1",
+      "toolName": "echo",
+      "isError": false,
+      "hasDurationMs": true,
+      "resultText": "echoed: hello"
+    },
+    "fault": {
+      "seq": 9,
+      "type": "tool_execution_end",
+      "toolCallId": "tool-1",
+      "toolName": "echo",
+      "isError": true,
+      "hasDurationMs": false,
+      "resultText": "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}"
+    }
+  },
+  "counters": {
+    "baseline": {
+      "executeCount": 1,
+      "beforeHookCount": 1,
+      "afterHookCount": 1,
+      "prePatchObserverCount": 1,
+      "patchedObserverCount": 1
+    },
+    "fault": {
+      "executeCount": 0,
+      "beforeHookCount": 0,
+      "afterHookCount": 0,
+      "prePatchObserverCount": 0,
+      "patchedObserverCount": 1
+    }
+  }
+}

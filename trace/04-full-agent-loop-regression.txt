@@ -1,0 +1,22 @@
+﻿# Command: npm test --workspace "@earendil-works/pi-agent-core" -- test/agent-loop.test.ts test/tool-outcome-observer.test.ts
+# Phase: FULL REGRESSION (40 upstream tests + 5 experiment tests)
+# Experiment Branch HEAD: 028c711f942d0648fd04dede832e03865ecdd77a
+# Node: v22.24.0 | npm: 10.9.9
+# Timestamp: 2026-12-17T19:46:15.4062689+08:00
+--- OUTPUT ---
+
+> @earendil-works/pi-agent-core@1.6.0 test
+> vitest --run test/agent-loop.test.ts test/tool-outcome-observer.test.ts
+
+
+ RUN  v4.1.12 C:/Users/15987/.local/work/pi/packages/agent
+
+·············································
+
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  19:46:13
+   Duration  1.79s (transform 1.11s, setup 0ms, import 2.38s, tests 371ms, environment 0ms)
+
+
+# ExitCode: 0

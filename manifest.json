@@ -1,0 +1,196 @@
+{
+  "assignment": "2026-秋季-大语言模型与应用实践-第12节：智能体系统的代码研读与改造",
+  "generatedAt": "2026-12-17T19:50:43.977980+08:00",
+  "environment": {
+    "os": "Windows 11 (10.0.26200)",
+    "arch": "AMD64",
+    "node": "v22.24.0",
+    "npm": "10.9.9",
+    "vitest": "4.1.12",
+    "biome": "2.3.5",
+    "typescript": "7.0.2",
+    "git": "2.55.0.windows.5"
+  },
+  "modelExecutionPolicy": {
+    "mode": "local-deterministic-mock-stream",
+    "mockFactory": "@earendil-works/pi-ai::createAssistantMessageEventStream",
+    "externalApiCalls": 0,
+    "externalApiTokens": 0,
+    "realCodeUnderTest": [
+      "packages/agent/src/agent-loop.ts",
+      "packages/ai/src/utils/validation.ts",
+      "packages/agent/src/tool-outcome-observer.ts"
+    ]
+  },
+  "primarySystem": {
+    "name": "Pi coding agent",
+    "repo": "https://github.com/earendil-works/pi",
+    "version": "v1.6.0",
+    "commit": "faac585884ae2c013a6b1400f3e9e77f10b34bac",
+    "license": "MIT",
+    "workspaceTested": "@earendil-works/pi-agent-core",
+    "experimentSummary": {
+      "baselineOfficialTest": "1 passed | 39 skipped (40)",
+      "beforePatchObserverTest": "3 failed | 2 passed (5)",
+      "afterPatchObserverTest": "5 passed (5)",
+      "fullRegressionTest": "45 passed (45) [40 upstream + 5 new]",
+      "staticChecksOnModifiedFiles": {
+        "checkTsImports": "PASS (0)",
+        "biomeCheck": "PASS (0)",
+        "rootTscNoEmitModifiedFiles": "0 errors in modified files"
+      }
+    }
+  },
+  "comparisonSystems": [
+    {
+      "name": "DeepSeek Harness",
+      "repo": "https://github.com/deepseek-ai/deepseek-harness",
+      "version": "dsh-v0.2.3-alpha.2",
+      "commit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
+      "license": "MIT",
+      "evidenceType": "static-source-reading",
+      "filesInspected": [
+        "packages/core/tools/src/pipeline.ts",
+        "packages/core/session/src/repair.ts",
+        "packages/core/session/src/types.ts",
+        "packages/core/agent-loop/src/index.ts",
+        "packages/core/agent-loop/src/agent.ts"
+      ]
+    },
+    {
+      "name": "OpenClaw",
+      "repo": "https://github.com/openclaw/openclaw",
+      "version": "v2026.11.7",
+      "commit": "e31bbf056de321127988ec5c1a36ff1b59297de0",
+      "license": "MIT",
+      "evidenceType": "static-source-reading",
+      "filesInspected": [
+        "src/cron/service/timer-trigger.ts",
+        "src/cron/service/timer-outcomes.ts",
+        "src/cron/service/run-recovery.ts",
+        "src/cron/service/timer-execution.ts"
+      ]
+    },
+    {
+      "name": "Claude Code (Historical Analysis + Official Docs)",
+      "sources": [
+        {
+          "title": "catyans/claude-code-source-analysis",
+          "commit": "80caeac20d00885688cda5b953310da579ac37cb",
+          "snapshotAnalyzed": "CLI v2.1.88 (2026-03-31)",
+          "evidenceType": "secondary-historical-source-analysis"
+        },
+        {
+          "title": "Dive into Claude Code (Liu et al.)",
+          "url": "https://arxiv.org/html/2604.14228v1",
+          "evidenceType": "secondary-academic-analysis"
+        },
+        {
+          "title": "Anthropic Official Docs (How Claude Code works & Context Window)",
+          "urls": [
+            "https://code.claude.com/docs/en/how-claude-code-works.md",
+            "https://code.claude.com/docs/en/context-window.md"
+          ],
+          "evidenceType": "official-public-behavior-docs"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 6726,
+      "sha256": "cc84b744657268736ad29769ed3d0e6452d17aa1a6957c5996accf4eaa051c2a"
+    },
+    {
+      "path": "fixtures/baseline-valid.json",
+      "bytes": 1241,
+      "sha256": "4191f56e014739d0b79b6eb65da3ba55a7e1e448fd24e83f3a877ee19c8bf2d6"
+    },
+    {
+      "path": "fixtures/boundary-cases.json",
+      "bytes": 1720,
+      "sha256": "ab15de44ecbc1616ac263f1aef8e0988e9c82dfdaf7c66ee9c07fa039310a83c"
+    },
+    {
+      "path": "fixtures/fault-missing-arg.json",
+      "bytes": 1440,
+      "sha256": "a3c8a7dbcf7f82cafddf7f855875dfb7073ef99e3bd0d48a83276055936859ad"
+    },
+    {
+      "path": "patch/00-pre-patch-reproduction.patch",
+      "bytes": 11742,
+      "sha256": "163ca38be57d7f0cfe514a65a74bebdea0121737bf2a6ddbe2d82cd1fb68013f"
+    },
+    {
+      "path": "patch/01-full-experiment-from-faac585.patch",
+      "bytes": 11875,
+      "sha256": "b0bfb3a7eaf37381a034dfc42c5f817220de7479236ea5bf408027f9842fd67b"
+    },
+    {
+      "path": "patch/02-fix-observer-to-tool-execution-end.patch",
+      "bytes": 2374,
+      "sha256": "230b9f218e5bbfd96cb05cb49d6f5ff9b9ae0f8ac64aadf667885b33582c5290"
+    },
+    {
+      "path": "report.md",
+      "bytes": 34760,
+      "sha256": "f7d73462c02037ba78b060ff3eab2012e48ad7381e68415c8576f4db825eb706"
+    },
+    {
+      "path": "tests/capture-traces.mts",
+      "bytes": 7962,
+      "sha256": "c4da61fdd5c0e24d7d7668670ddfb2ba40d60382b9c092ef119254da55c47b16"
+    },
+    {
+      "path": "tests/tool-outcome-observer.test.ts",
+      "bytes": 8677,
+      "sha256": "70794cc383c8e188238768135688794d18ea2b6dbe7663198ff9d8baa6c39f43"
+    },
+    {
+      "path": "tests/tool-outcome-observer.ts",
+      "bytes": 1974,
+      "sha256": "90c4942aa0b93b599d70f9a11fceb983e6f27e1e1689d1c75d88fb53364d81ae"
+    },
+    {
+      "path": "trace/01-baseline-existing.txt",
+      "bytes": 753,
+      "sha256": "9c40479709ebadd49a4129462769f4700dfb9558d8128aeb60723f6d222a378e"
+    },
+    {
+      "path": "trace/02-fault-before-patch.txt",
+      "bytes": 3575,
+      "sha256": "5d8963a0f360494250fadf6da3627917d056be13224266e43df3a85ffab0b0c3"
+    },
+    {
+      "path": "trace/03-verified-after-patch.txt",
+      "bytes": 750,
+      "sha256": "820a7d4881f455f07bfb3d3f1b0e78ba75df159616d4596fb5a50325a99a1879"
+    },
+    {
+      "path": "trace/04-full-agent-loop-regression.txt",
+      "bytes": 826,
+      "sha256": "d8fb7e6ecab7c87604d467a0b514d44e645d63b07289fe60120268e9b976e196"
+    },
+    {
+      "path": "trace/05-typecheck.txt",
+      "bytes": 175165,
+      "sha256": "5ebd86d24256a0259b69d1d8134be87883ba391865968509fc236dffa667fc98"
+    },
+    {
+      "path": "trace/baseline-events.jsonl",
+      "bytes": 1235,
+      "sha256": "2c1bc273070ca6406dc9b8d89d3cc0d8b5ff7bdd7b1e4b2e9d0e75adaf091dc8"
+    },
+    {
+      "path": "trace/event-alignment.json",
+      "bytes": 1566,
+      "sha256": "a8f7f74de3c386567786da1a88f7e5c90280326dfdf740bf52f876c199cecfac"
+    },
+    {
+      "path": "trace/fault-events.jsonl",
+      "bytes": 1287,
+      "sha256": "6ac60775b6d65d7a6267ddeead4ffc084a2f7c2b8f46d7a8688467fa2670563c"
+    }
+  ]
+}
